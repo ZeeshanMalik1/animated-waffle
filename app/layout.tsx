@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
+import "./globals.css";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Topbar } from "@/components/layout/topbar";
+
+export const metadata: Metadata = {
+  title: "Society OS",
+  description:
+    "A unified workspace for a student software engineering society — chat, documents, projects, and meetings in one connected place.",
+};
 
 export default function RootLayout({
   children,
