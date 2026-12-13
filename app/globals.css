@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/*
+  Society OS design tokens (docs/design/design-system.md).
+  shadcn/ui consumes these via components.json; components reference the
+  `--color-*` names, so re-skinning an org = overriding these variables,
+  not editing components.
+*/
+:root {
+  /* surfaces */
+  --background: #fcfcfd;
+  --foreground: #171a20;
+  --card: #ffffff;
+  --card-foreground: #171a20;
+  --popover: #ffffff;
+  --popover-foreground: #171a20;
+
+  /* accent + semantic */
+  --primary: #1f6feb;
+  --primary-foreground: #ffffff;
+  --accent: #eef4ff;
+  --destructive: #d92d20;
+  --success: #1e9e5a;
+  --warning: #c47900;
+
+  /* muted / borders */
+  --muted: #f4f5f7;
+  --muted-foreground: #5c6370;
+  --secondary: #f4f5f7;
+  --secondary-foreground: #3d434d;
+  --border: #e4e6ea;
+  --input: #d5d8de;
+  --ring: #1f6feb;
+
+  --radius: 8px;
+  --shadow-sm: 0 1px 2px rgba(16, 20, 30, 0.05);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --shadow-sm: var(--shadow-sm);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #0e0f11;
+    --foreground: #ededed;
+    --card: #17181c;
+    --card-foreground: #ededed;
+    --popover: #17181c;
+    --popover-foreground: #ededed;
+    --accent: #1f2530;
+    --muted: #1d1f24;
+    --muted-foreground: #9aa0aa;
+    --secondary: #1d1f24;
+    --secondary-foreground: #ededed;
+    --border: #2a2c33;
+    --input: #2a2c33;
+  }
+}
+
+:root[data-theme="dark"] {
+  --background: #0e0f11;
+  --foreground: #ededed;
+  --card: #17181c;
+  --popover: #17181c;
+  --popover-foreground: #ededed;
+  --accent: #1f2530;
+  --muted: #1d1f24;
+  --muted-foreground: #9aa0aa;
+  --secondary: #1d1f24;
+  --secondary-foreground: #ededed;
+  --border: #2a2c33;
+  --input: #2a2c33;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
