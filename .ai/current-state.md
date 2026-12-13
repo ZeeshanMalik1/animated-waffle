@@ -10,24 +10,27 @@
   - `lib/env`: Zod-validated environment
   - `lib/errors`: Typed AppError hierarchy
   - `lib/db`: Mongoose connection singleton + query scoping
-  - `lib/auth`: Better Auth setup with first-party MongoDB adapter
+  - `lib/auth`: Better Auth setup with first-party MongoDB adapter + client helpers
   - `lib/authz`: RBAC authorization guards
-  - `features/orgs`: Organization and membership services
+  - `features/orgs`: Organization and membership services + server actions
+  - `app/login` & `app/register`: Client auth forms
+  - `app/onboarding`: Org creation form + Server Action
+  - `proxy.ts`: Next.js 16 route guard
   - `components/layout`: Sidebar and Topbar application shell
 - **Working functionality**:
   - Production build (`npm run build`)
   - Unit tests (17 passed)
-  - Layout shell (visual only)
+  - Auth UI + onboarding + route proxy
 - **Incomplete functionality**:
-  - Auth UI pages (login/register)
-  - Protected route middleware
-  - Organization creation/onboarding flow
+  - Seed script (`npm run db:seed`)
+  - Dashboard route (`/(org)/overview`)
+  - Org switcher live state
 - **Broken functionality**: none.
 - **Build status**: green.
 - **Test status**: 17 unit tests green.
 - **Database status**: models defined; connection established via singleton; `MONGODB_URI` required for runtime.
 - **Required env**: `MONGODB_URI`, `AUTH_SECRET`, `NEXT_PUBLIC_APP_URL`.
-- **Last verified state**: Build + Unit Tests passed on scaffold and core lib layer.
+- **Last verified state**: Build + Unit Tests passed on auth pages, onboarding, and proxy.
 
 ## Verification commands
 ```

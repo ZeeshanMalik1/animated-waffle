@@ -3,23 +3,22 @@
 > A fresh AI (or human) should be able to continue from this file alone.
 
 ## 1. Current phase
-**Phase 1 (Application Foundation)** — scaffolding and core lib layer complete.
-Next: auth UI pages, session helpers, protected routes, and org onboarding.
+**Phase 1 (Application Foundation)** — scaffolding, models, auth, authz, app shell,
+login/register, onboarding, and proxy are complete and verified.
+Next: seed script (P1-T13) and dashboard overview route.
 
 ## 2. Last completed task
-Committed Phase 1 scaffold, models, auth, authz, and app shell. Verified
-production build and unit tests.
+Committed auth pages, onboarding workflow, and `proxy.ts`. Verified production build and unit tests.
 
 ## 3. Current unfinished task
-- P1-T11: Auth pages (login / register / reset)
-- P1-T12: Protected routes / redirects
-- P1-T10: Dashboard overview wiring
+- P1-T13: Dev seed script (`npm run db:seed`)
+- Dashboard overview route (`/(org)/overview` or root landing / dashboard for the active org)
 
 ## 4. Relevant files
-- `tasks/current-phase.md` — live Phase 1 task list.
-- `lib/auth/auth.ts` & `lib/auth/session.ts` — Better Auth config + session.
-- `features/orgs/services.ts` — Org CRUD + membership.
-- `components/layout/sidebar.tsx` & `topbar.tsx` — App shell.
+- `app/login/page.tsx` & `app/register/page.tsx`
+- `app/onboarding/page.tsx` & `app/onboarding/actions.ts`
+- `proxy.ts`
+- `features/orgs/services.ts`
 
 ## 5. Commands to run
 ```
@@ -29,7 +28,6 @@ npm test
 ```
 
 ## 6. Exact next actions
-1. Build `app/login/page.tsx` and `app/register/page.tsx` using Better Auth's client methods.
-2. Build `app/onboarding/page.tsx` for creating/joining an organization.
-3. Add middleware for protected route redirection.
-4. Wire the dashboard route `app/overview/page.tsx` to real org data.
+1. Build the dev seed script (`scripts/seed.ts` or similar) to populate sample organization, users, and default preset channels (P1-T13).
+2. Build the main dashboard overview page (`app/(org)/overview/page.tsx`) showing real user/org summary data.
+3. Mark Phase 1 tasks complete in `tasks/current-phase.md`.
