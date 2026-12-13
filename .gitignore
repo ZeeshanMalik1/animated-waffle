@@ -1,0 +1,45 @@
+# Society OS — .gitignore
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Builds
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# Environment — never commit real secrets
+.env
+.env.*
+!.env.example
+
+# Local data & storage
+storage/
+*.dump
+*.gz
+
+# Test artifacts
+coverage/
+playwright-report/
+test-results/
+node_modules/.cache
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+.idea/
+*.swp
+
+# Remember plugin
+.remember/
+
+# Local env overrides
+.vercel
+*.local
